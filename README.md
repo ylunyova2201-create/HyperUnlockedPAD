@@ -27,20 +27,18 @@ HyperUnlocked Pad is a Magisk module that restores and enables additional HyperO
 - **Launcher compatibility logic** — detects HyperOS generation and patches the installed launcher at boot, including after app updates.
 - **Safety fallback** — if the patched launcher fails to start, the module attempts to restore the original launcher and disables itself.
 
-## 📦 Download
+## 📦 Latest package
 
 **HyperUnlocked Pad v3.2**
 
-[Download HyperUnlocked_Pad_v3.2.zip](./HyperUnlocked_Pad_v3.2.zip)
-
-Install the ZIP from the Magisk app: **Modules → Install from storage → select the ZIP → reboot**.
+The v3.2 ZIP has not yet been attached to this repository. The project page is published; the downloadable package and GitHub Release still need to be added.
 
 ## ⚙️ Installation
 
 1. Confirm that your device is a **Redmi Pad SE 8.7 (`flare`)**.
 2. Make sure Magisk is installed and working.
 3. Remove any older/conflicting HyperUnlocked Engine module if the installer asks you to.
-4. In Magisk, install `HyperUnlocked_Pad_v3.2.zip`.
+4. Install `HyperUnlocked_Pad_v3.2.zip` from Magisk: **Modules → Install from storage**.
 5. During installation, choose a mode with the volume keys:
    - **Volume +** — Performance mode with standard enhanced animations.
    - **Volume −** — Maximum animation mode with stronger blur and smoother transitions.
@@ -53,7 +51,7 @@ Install the ZIP from the Magisk app: **Modules → Install from storage → sele
 
 - In the Magisk module action, generate a report at `/sdcard/Download/forceanim_report.txt`.
 - Main log: `/data/adb/miuihome_forceanim/engine.log`.
-- If the launcher does not start, the module includes a fallback that attempts to restore the original launcher and disable the module.
+- If the launcher does not start, the module includes a fallback that attempts to restore the original launcher and disable itself.
 - If Android cannot boot normally, use Magisk safe mode / disable the module from recovery where supported.
 
 To uninstall, remove **HyperUnlocked Pad** from Magisk and reboot.
@@ -63,8 +61,6 @@ To uninstall, remove **HyperUnlocked Pad** from Magisk and reboot.
 - Adds performance mode and Game Turbo-related device feature flags.
 - Retains automatic HyperOS generation detection and boot-time app patching.
 - Includes the Themes home-screen shortcut and selectable animation modes.
-
-See [README in Russian](#-русский) below for a short overview.
 
 ---
 
