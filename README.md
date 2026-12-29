@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <b>Community tablet-focused fork / adaptation of HyperUnlocked.</b><br>
+  <b>Community-maintained tablet fork of HyperUnlocked.</b><br>
   <sub>Bringing the HyperUnlocked feature concept to Xiaomi, Redmi and POCO tablets.</sub><br>
   Launcher controls · System blur · RAM indicator · Refresh-rate handling · Themes tools · Diagnostics
 </p>
@@ -17,11 +17,11 @@
 
 ## Overview
 
-**HyperUnlocked Pad** is an independent, tablet-focused community adaptation of [HyperUnlocked by ukriu](https://github.com/ukriu/HyperUnlocked). It follows the same overall goal — unlocking additional Xiaomi HyperOS features — while focusing its implementation, controls and compatibility work on Xiaomi, Redmi and POCO tablets. It combines boot-time configuration, version-aware application patching and an interactive Magisk action menu.
+**HyperUnlocked Pad** is a tablet-focused community fork of [HyperUnlocked by ukriu](https://github.com/ukriu/HyperUnlocked), adapted and extended for Xiaomi, Redmi and POCO tablets. It brings the HyperUnlocked experience to tablet devices with tablet-oriented features, compatibility handling, boot-time configuration, version-aware application patching and an interactive root-manager action menu.
 
 The project is built around a modular approach: supported options can be enabled or disabled independently, while patches are applied only when the corresponding application build is recognized. Unknown APK builds are generally left untouched rather than blindly patched.
 
-> **Project relationship:** This is a community-maintained tablet edition, not the original upstream repository and not an officially endorsed release by ukriu. It has its own code, patches, release cycle and device-specific implementation. Upstream project: [ukriu/HyperUnlocked](https://github.com/ukriu/HyperUnlocked). See the upstream license and notices before redistributing derived components.
+> **Project relationship:** HyperUnlocked Pad is a community-maintained tablet fork of the original [ukriu/HyperUnlocked](https://github.com/ukriu/HyperUnlocked). It is adapted for Xiaomi, Redmi and POCO tablets and maintained as a separate project with its own releases. It is not an official release of the upstream project. Please respect the upstream license and notices.
 >
 > **Important:** HyperOS devices differ by model, region, firmware and installed app versions. HyperOS 1+ is the intended platform range, not a guarantee that every feature works on every Xiaomi/Redmi/POCO tablet. Some launcher controls are available only for a specifically recognized launcher build; other patches depend on matching APK hashes.
 
@@ -117,10 +117,10 @@ Please open a GitHub Issue and provide:
 ## Credits
 
 - **Vanich** — project development and integration.
-- **ukriu / [HyperUnlocked](https://github.com/ukriu/HyperUnlocked)** — upstream project and inspiration for the tablet-focused adaptation.
+- **ukriu / [HyperUnlocked](https://github.com/ukriu/HyperUnlocked)** — original HyperUnlocked project; upstream source of this community fork.
 - **HyperCeiler** — upstream research and feature-method references.
 
-Respect the GPL-3.0 license and notices of the upstream project and all bundled components where applicable. HyperUnlocked Pad is independently maintained by Vanich; it is not the official upstream project, and no third-party ownership is claimed.
+Respect the GPL-3.0 license and notices of the upstream project and all bundled components where applicable. HyperUnlocked Pad is maintained by Vanich as a tablet-focused community fork; it is not an official upstream release, and no third-party ownership is claimed.
 
 ---
 
@@ -133,7 +133,7 @@ Respect the GPL-3.0 license and notices of the upstream project and all bundled 
 
 ## Русский
 
-**HyperUnlocked Pad** — независимая планшетная community-адаптация [оригинального HyperUnlocked от ukriu](https://github.com/ukriu/HyperUnlocked). Проект сохраняет общую идею HyperUnlocked — открывать дополнительные возможности HyperOS — но ориентирован на планшеты Xiaomi, Redmi и POCO и имеет собственную реализацию, патчи и цикл обновлений. Он объединяет настройки системного и лаунчерного размытия, анимаций, отображения ОЗУ в недавних приложениях, частоты обновления, производительности, приложения «Темы» и записи экрана.
+**HyperUnlocked Pad** — community-форк [оригинального HyperUnlocked от ukriu](https://github.com/ukriu/HyperUnlocked), адаптированный и расширенный для планшетов Xiaomi, Redmi и POCO. Проект переносит возможности HyperUnlocked на планшетные устройства и развивается отдельно, со своими обновлениями и настройками совместимости. Он объединяет настройки системного и лаунчерного размытия, анимаций, отображения ОЗУ в недавних приложениях, частоты обновления, производительности, приложения «Темы» и записи экрана.
 
 ### Основные возможности
 
