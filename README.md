@@ -1,4 +1,4 @@
-# ✦ HyperUnlocked Pad
+# ✦ HyperUnlocked Pad — Tablet Edition
 
 <p align="center">
   <img src="https://img.shields.io/badge/HyperOS-Enhancement%20Engine-7C4DFF?style=for-the-badge&logo=android&logoColor=white" alt="HyperOS Enhancement Engine">
@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <b>A modular HyperOS customization toolkit for Xiaomi, Redmi and POCO tablets.</b><br>
+  <b>Community tablet-focused fork / adaptation of HyperUnlocked.</b><br>
+  <sub>Bringing the HyperUnlocked feature concept to Xiaomi, Redmi and POCO tablets.</sub><br>
   Launcher controls · System blur · RAM indicator · Refresh-rate handling · Themes tools · Diagnostics
 </p>
 
@@ -16,10 +17,12 @@
 
 ## Overview
 
-**HyperUnlocked Pad** is a root module designed to expose, tune and restore additional HyperOS tablet interface features. It combines boot-time configuration, version-aware application patching and an interactive Magisk action menu.
+**HyperUnlocked Pad** is an independent, tablet-focused community adaptation of [HyperUnlocked by ukriu](https://github.com/ukriu/HyperUnlocked). It follows the same overall goal — unlocking additional Xiaomi HyperOS features — while focusing its implementation, controls and compatibility work on Xiaomi, Redmi and POCO tablets. It combines boot-time configuration, version-aware application patching and an interactive Magisk action menu.
 
 The project is built around a modular approach: supported options can be enabled or disabled independently, while patches are applied only when the corresponding application build is recognized. Unknown APK builds are generally left untouched rather than blindly patched.
 
+> **Project relationship:** This is a community-maintained tablet edition, not the original upstream repository and not an officially endorsed release by ukriu. It has its own code, patches, release cycle and device-specific implementation. Upstream project: [ukriu/HyperUnlocked](https://github.com/ukriu/HyperUnlocked). See the upstream license and notices before redistributing derived components.
+>
 > **Important:** HyperOS devices differ by model, region, firmware and installed app versions. HyperOS 1+ is the intended platform range, not a guarantee that every feature works on every Xiaomi/Redmi/POCO tablet. Some launcher controls are available only for a specifically recognized launcher build; other patches depend on matching APK hashes.
 
 ## Feature set
@@ -42,8 +45,8 @@ Feature availability depends on the device, firmware, launcher version and APK b
 
 ## Compatibility
 
-- **Target platform:** Xiaomi / Redmi / POCO tablets running HyperOS 1 or newer.
-- **Root manager:** Magisk-compatible module installer.
+- **Target platform:** Xiaomi / Redmi / POCO tablets running HyperOS 1+ on Android 13+.
+- **Root environments:** Magisk, KernelSU, APatch and compatible root solutions (actual installation/mount behavior may vary by manager and configuration).
 - **Zygisk / LSPosed:** not required by the module's documented design.
 - **Launcher-specific options:** limited to recognized launcher builds. In v5.9, the launcher blur, animation and Recents RAM controls are explicitly tied to a known launcher build fingerprint.
 - **APK patching:** ready-made patches are version/hash-specific. Unknown application versions are kept stock where the patcher cannot safely identify a matching build.
@@ -114,15 +117,15 @@ Please open a GitHub Issue and provide:
 ## Credits
 
 - **Vanich** — project development and integration.
-- **ukriu / HyperUnlocked** — reference for device-feature flag techniques.
+- **ukriu / [HyperUnlocked](https://github.com/ukriu/HyperUnlocked)** — upstream project and inspiration for the tablet-focused adaptation.
 - **HyperCeiler** — upstream research and feature-method references.
 
-Respect the licenses and notices of all upstream components and bundled assets. No third-party ownership is claimed.
+Respect the GPL-3.0 license and notices of the upstream project and all bundled components where applicable. HyperUnlocked Pad is independently maintained by Vanich; it is not the official upstream project, and no third-party ownership is claimed.
 
 ---
 
 <p align="center">
-  <b>HyperUnlocked Pad · Crafted for the HyperOS tablet experience</b><br>
+  <b>HyperUnlocked Pad · Community Tablet Edition of HyperUnlocked</b><br>
   <sub>Built by Vanich</sub>
 </p>
 
@@ -130,7 +133,7 @@ Respect the licenses and notices of all upstream components and bundled assets. 
 
 ## Русский
 
-**HyperUnlocked Pad** — root-модуль для настройки и расширения возможностей интерфейса HyperOS на планшетах Xiaomi, Redmi и POCO. Он объединяет настройки системного и лаунчерного размытия, анимаций, отображения ОЗУ в недавних приложениях, частоты обновления, производительности, приложения «Темы» и записи экрана.
+**HyperUnlocked Pad** — независимая планшетная community-адаптация [оригинального HyperUnlocked от ukriu](https://github.com/ukriu/HyperUnlocked). Проект сохраняет общую идею HyperUnlocked — открывать дополнительные возможности HyperOS — но ориентирован на планшеты Xiaomi, Redmi и POCO и имеет собственную реализацию, патчи и цикл обновлений. Он объединяет настройки системного и лаунчерного размытия, анимаций, отображения ОЗУ в недавних приложениях, частоты обновления, производительности, приложения «Темы» и записи экрана.
 
 ### Основные возможности
 
@@ -148,7 +151,7 @@ Respect the licenses and notices of all upstream components and bundled assets. 
 
 ### Совместимость и важные ограничения
 
-Целевая платформа — планшеты Xiaomi / Redmi / POCO с HyperOS 1 и новее. Это не означает гарантированную работу каждой функции на каждом устройстве. Размытие лаунчера и строка ОЗУ зависят от распознанной версии лаунчера; готовые патчи приложений привязаны к конкретным версиям APK. Неизвестные сборки не следует патчить наугад.
+Целевая платформа — планшеты Xiaomi / Redmi / POCO с HyperOS 1+ и Android 13+. Поддерживаются совместимые root-среды Magisk, KernelSU, APatch и другие решения; особенности установки и монтирования зависят от конкретного менеджера. Это не означает гарантированную работу каждой функции на каждом устройстве. Размытие лаунчера и строка ОЗУ зависят от распознанной версии лаунчера; готовые патчи приложений привязаны к конкретным версиям APK. Неизвестные сборки не следует патчить наугад.
 
 Модуль не может добавить физическую поддержку 90/120 Гц дисплею, который её не имеет. Zygisk и LSPosed для штатной схемы работы не требуются.
 
