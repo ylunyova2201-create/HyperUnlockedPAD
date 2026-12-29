@@ -1,104 +1,169 @@
 # ✦ HyperUnlocked Pad
 
 <p align="center">
-  <strong>Bring the full HyperOS experience to Redmi Pad SE 8.7.</strong><br>
-  Launcher animations · System blur · Themes shortcut · Enhanced recorder & performance options
+  <img src="https://img.shields.io/badge/HyperOS-Enhancement%20Engine-7C4DFF?style=for-the-badge&logo=android&logoColor=white" alt="HyperOS Enhancement Engine">
+  <img src="https://img.shields.io/badge/Version-5.9-00A884?style=for-the-badge" alt="Version 5.9">
+  <img src="https://img.shields.io/badge/Root-Magisk-3DDC84?style=for-the-badge&logo=magisk&logoColor=white" alt="Magisk">
+  <img src="https://img.shields.io/badge/Author-Vanich-5865F2?style=for-the-badge" alt="Author Vanich">
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-3.2-7C4DFF?style=for-the-badge">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-HyperOS-FF6900?style=for-the-badge">
-  <img alt="Root" src="https://img.shields.io/badge/root-Magisk-00A86B?style=for-the-badge">
-  <img alt="Device" src="https://img.shields.io/badge/device-flare-2196F3?style=for-the-badge">
+  <b>A modular HyperOS customization toolkit for Xiaomi, Redmi and POCO tablets.</b><br>
+  Launcher controls · System blur · RAM indicator · Refresh-rate handling · Themes tools · Diagnostics
 </p>
-
-HyperUnlocked Pad is a Magisk module that restores and enables additional HyperOS-style launcher and system features on the **Redmi Pad SE 8.7 (codename: `flare`)**. It detects the HyperOS generation and applies the matching launcher patch at boot.
-
-> **Compatibility notice:** this package is currently device-specific. The installer explicitly checks for `flare`; it is **not** a universal module for every Xiaomi/Redmi device. The included generation detection targets HyperOS 1, 2 and 3 on the supported tablet. Compatibility with other devices or future HyperOS releases is not claimed.
-
-## ✨ Features
-
-- **Enhanced launcher animations** — enables additional desktop and recent-app transition effects.
-- **System blur** — enables supported background and launcher blur properties.
-- **Themes shortcut** — adds a Themes app icon to the home screen when the package is not already present.
-- **Performance and Game Turbo flags** — exposes supported device-feature options in Security / Game Turbo.
-- **Screen recorder options** — patches supported recorder options for frame rate and bitrate.
-- **Refresh-rate handling** — reapplies supported refresh-rate settings; 90 Hz is forced only when the device reports support.
-- **Launcher compatibility logic** — detects HyperOS generation and patches the installed launcher at boot, including after app updates.
-- **Safety fallback** — if the patched launcher fails to start, the module attempts to restore the original launcher and disables itself.
-
-## 📦 Latest package
-
-**HyperUnlocked Pad v3.2**
-
-The v3.2 ZIP has not yet been attached to this repository. The project page is published; the downloadable package and GitHub Release still need to be added.
-
-## ⚙️ Installation
-
-1. Confirm that your device is a **Redmi Pad SE 8.7 (`flare`)**.
-2. Make sure Magisk is installed and working.
-3. Remove any older/conflicting HyperUnlocked Engine module if the installer asks you to.
-4. Install `HyperUnlocked_Pad_v3.2.zip` from Magisk: **Modules → Install from storage**.
-5. During installation, choose a mode with the volume keys:
-   - **Volume +** — Performance mode with standard enhanced animations.
-   - **Volume −** — Maximum animation mode with stronger blur and smoother transitions.
-   - If no key is pressed within 15 seconds, the standard mode is selected.
-6. Reboot and allow a few minutes for the first boot-time patching process.
-
-**Zygisk and LSPosed are not required.**
-
-## 🧰 Diagnostics & recovery
-
-- In the Magisk module action, generate a report at `/sdcard/Download/forceanim_report.txt`.
-- Main log: `/data/adb/miuihome_forceanim/engine.log`.
-- If the launcher does not start, the module includes a fallback that attempts to restore the original launcher and disable itself.
-- If Android cannot boot normally, use Magisk safe mode / disable the module from recovery where supported.
-
-To uninstall, remove **HyperUnlocked Pad** from Magisk and reboot.
-
-## 📝 Version 3.2
-
-- Adds performance mode and Game Turbo-related device feature flags.
-- Retains automatic HyperOS generation detection and boot-time app patching.
-- Includes the Themes home-screen shortcut and selectable animation modes.
 
 ---
 
-## 🇷🇺 Русский
+## Overview
 
-**HyperUnlocked Pad** — Magisk-модуль для Redmi Pad SE 8.7 (`flare`), который включает дополнительные возможности интерфейса HyperOS:
+**HyperUnlocked Pad** is a root module designed to expose, tune and restore additional HyperOS tablet interface features. It combines boot-time configuration, version-aware application patching and an interactive Magisk action menu.
 
-- расширенные анимации рабочего стола и переходов;
-- поддерживаемые системные и launcher-blur эффекты;
-- ярлык приложения «Темы» на рабочем столе;
-- дополнительные флаги режима производительности и Game Turbo;
-- расширенные параметры приложения записи экрана;
-- повторное применение настроек после загрузки и обновления приложений.
+The project is built around a modular approach: supported options can be enabled or disabled independently, while patches are applied only when the corresponding application build is recognized. Unknown APK builds are generally left untouched rather than blindly patched.
 
-Модуль автоматически определяет поколение **HyperOS 1 / 2 / 3** и выбирает соответствующий набор патчей. Для работы не нужны Zygisk и LSPosed.
+> **Important:** HyperOS devices differ by model, region, firmware and installed app versions. HyperOS 1+ is the intended platform range, not a guarantee that every feature works on every Xiaomi/Redmi/POCO tablet. Some launcher controls are available only for a specifically recognized launcher build; other patches depend on matching APK hashes.
 
-**Важно:** текущий ZIP предназначен только для **Redmi Pad SE 8.7 (`flare`)** — это прямо проверяется установщиком. Поддержка всех устройств Xiaomi/Redmi не заявляется. Функции зависят от версии прошивки и наличия соответствующих компонентов.
+## Feature set
+
+| Area | What it does |
+|---|---|
+| **Launcher animations** | Adds launcher animation controls and supported transition behavior. |
+| **Launcher blur** | Provides a separate launcher-blur option where the installed launcher build is supported. |
+| **Recent-apps RAM indicator** | Exposes the memory-usage indicator in Recents on compatible launcher builds. |
+| **System blur** | Enables the supported system background-blur setting and reapplies it during startup. |
+| **Volume-panel blur** | Enables the supported blur effect in the volume panel. |
+| **Enhanced textures** | Applies the module's supported graphics/texture configuration. |
+| **Display refresh rate** | Detects the panel's reported refresh capability and reapplies the highest supported mode; it does not create a higher-Hz panel. |
+| **Performance options** | Applies supported device-feature flags and exposes available performance controls. |
+| **Themes tools** | Includes Themes-related patching, profile/region controls and a diagnostic/repair action. |
+| **Screen recorder** | Offers a supported recorder patch for frame-rate and bitrate options. |
+| **Diagnostics & recovery** | Generates a report and keeps backup/restore logic for managed settings. |
+
+Feature availability depends on the device, firmware, launcher version and APK build. A menu option does not mean that the underlying firmware supports that feature.
+
+## Compatibility
+
+- **Target platform:** Xiaomi / Redmi / POCO tablets running HyperOS 1 or newer.
+- **Root manager:** Magisk-compatible module installer.
+- **Zygisk / LSPosed:** not required by the module's documented design.
+- **Launcher-specific options:** limited to recognized launcher builds. In v5.9, the launcher blur, animation and Recents RAM controls are explicitly tied to a known launcher build fingerprint.
+- **APK patching:** ready-made patches are version/hash-specific. Unknown application versions are kept stock where the patcher cannot safely identify a matching build.
+- **Refresh rate:** only the maximum refresh rate actually reported/supported by the display can be selected.
+
+Compatibility with a particular tablet/firmware should be confirmed by testing. Please include your exact device model, codename, HyperOS build and diagnostic report when reporting a problem.
+
+## Installation
+
+1. Download the **v5.9 module ZIP** from the project's Releases page (when the release package is attached).
+2. Open Magisk → **Modules** → **Install from storage**.
+3. Select the module ZIP and follow the installer's prompts.
+4. Reboot when installation completes.
+5. Open the module's **Action** menu in Magisk to access available controls.
+
+Do not install alongside an older/conflicting HyperUnlocked or HyperOS Flagship Engine module. Remove the conflicting module and reboot before installing this one.
+
+## Controls
+
+The Magisk Action menu provides the module's interactive controls. Depending on the device and installed app versions, these include system blur, enhanced textures, Themes/recorder patch switches, Themes checks and diagnostic report generation.
+
+Launcher-only switches are exposed through the compatible launcher settings interface. Their availability is build-dependent.
+
+## Diagnostics and recovery
+
+The module can generate a diagnostic report at:
+
+`/sdcard/Download/forceanim_report.txt`
+
+The report collects relevant system properties, display information, app/mount state, feature flags and blur-related settings. Review it before sharing; remove any personal information you do not want to disclose.
+
+If a patch causes unexpected behavior:
+1. Open Magisk and disable or remove the module.
+2. Reboot.
+3. If Android cannot boot normally, use Magisk's supported safe-mode/recovery procedure for your device.
+4. Attach the diagnostic report and relevant logs to a GitHub issue.
+
+## Version 5.9
+
+- Faster installation: unchanged applications are not rebuilt.
+- Themes is no longer reinstalled unnecessarily.
+- Screen-recorder patching is deferred until after system startup.
+- Added/retained a switch for the screen-recorder patch in the Action menu.
+- Performance patching supports additional Security app versions.
+
+See [CHANGELOG.md](CHANGELOG.md) for the version history.
+
+## Project structure
+
+- `module.prop` — Magisk module metadata.
+- `customize.sh` — installation checks and setup.
+- `service.sh` / `post-fs-data.sh` — startup-time configuration.
+- `action.sh` / `toggle.sh` — interactive controls.
+- `apps.sh` — application patch orchestration.
+- `props/` — property configuration profiles.
+- `prebuilt/` — version-specific patch assets.
+- `src/` — Java patching and build utilities.
+
+## Reporting issues
+
+Please open a GitHub Issue and provide:
+- Tablet model and device codename.
+- HyperOS version and full build number.
+- Magisk version.
+- The exact feature that does not work.
+- `forceanim_report.txt` and relevant logs, after checking them for private information.
+
+## Credits
+
+- **Vanich** — project development and integration.
+- **ukriu / HyperUnlocked** — reference for device-feature flag techniques.
+- **HyperCeiler** — upstream research and feature-method references.
+
+Respect the licenses and notices of all upstream components and bundled assets. No third-party ownership is claimed.
+
+---
+
+<p align="center">
+  <b>HyperUnlocked Pad · Crafted for the HyperOS tablet experience</b><br>
+  <sub>Built by Vanich</sub>
+</p>
+
+---
+
+## Русский
+
+**HyperUnlocked Pad** — root-модуль для настройки и расширения возможностей интерфейса HyperOS на планшетах Xiaomi, Redmi и POCO. Он объединяет настройки системного и лаунчерного размытия, анимаций, отображения ОЗУ в недавних приложениях, частоты обновления, производительности, приложения «Темы» и записи экрана.
+
+### Основные возможности
+
+- **Анимации лаунчера** — дополнительные настройки переходов и анимаций.
+- **Размытие лаунчера** — отдельный переключатель для совместимых сборок лаунчера.
+- **ОЗУ в недавних приложениях** — отображение информации о памяти на поддерживаемых версиях лаунчера.
+- **Системное размытие** — включение поддерживаемого системного эффекта с повторным применением при загрузке.
+- **Размытие панели громкости** — включение поддерживаемого визуального эффекта.
+- **Улучшенные текстуры** — применение предусмотренных модулем графических настроек.
+- **Частота обновления** — повторное применение максимального режима, который реально поддерживает дисплей.
+- **Производительность** — поддерживаемые device-feature флаги и системные параметры.
+- **«Темы»** — патчи, профили/регионы каталога и диагностика.
+- **Запись экрана** — патч совместимых версий для дополнительных параметров FPS и битрейта.
+- **Диагностика и восстановление** — отчёт и резервное восстановление управляемых настроек.
+
+### Совместимость и важные ограничения
+
+Целевая платформа — планшеты Xiaomi / Redmi / POCO с HyperOS 1 и новее. Это не означает гарантированную работу каждой функции на каждом устройстве. Размытие лаунчера и строка ОЗУ зависят от распознанной версии лаунчера; готовые патчи приложений привязаны к конкретным версиям APK. Неизвестные сборки не следует патчить наугад.
+
+Модуль не может добавить физическую поддержку 90/120 Гц дисплею, который её не имеет. Zygisk и LSPosed для штатной схемы работы не требуются.
 
 ### Установка
 
-Magisk → Модули → Установить из хранилища → выбрать ZIP → перезагрузить устройство.
+1. Скачайте ZIP v5.9 из раздела **Releases**, когда файл релиза будет опубликован.
+2. Откройте Magisk → **Модули** → **Установить из хранилища**.
+3. Выберите ZIP и дождитесь завершения установки.
+4. Перезагрузите устройство.
+5. Для переключателей откройте меню **Действие** модуля в Magisk.
 
-Во время установки:
-- **Громкость +** — производительный режим;
-- **Громкость −** — максимальные анимации и размытие.
-
-Если ничего не нажимать 15 секунд, выберется стандартный режим.
+Перед установкой удалите конфликтующую старую версию HyperUnlocked / HyperOS Flagship Engine и перезагрузите устройство.
 
 ### Диагностика
 
-Отчёт: `/sdcard/Download/forceanim_report.txt`  
-Лог: `/data/adb/miuihome_forceanim/engine.log`
+Отчёт: `/sdcard/Download/forceanim_report.txt`.
 
-Удаление: удалить модуль в Magisk и перезагрузить планшет.
-
-## 🙏 Credits
-
-- **HyperUnlocked** by ukriu — referenced device-feature property approach (GPL-3).
-- **HyperCeiler** — referenced method research / feature inspiration.
-
-Please retain upstream notices and licenses when redistributing components.
+При проблемах приложите к Issue модель планшета, codename, полный номер сборки HyperOS, версию Magisk и диагностический отчёт. Перед публикацией проверьте отчёт на наличие личных данных.
