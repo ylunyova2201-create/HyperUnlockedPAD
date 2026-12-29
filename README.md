@@ -43,6 +43,25 @@ The project is built around a modular approach: supported options can be enabled
 
 Feature availability depends on the device, firmware, launcher version and APK build. A menu option does not mean that the underlying firmware supports that feature.
 
+## Xiaomi Themes restoration and integration
+
+HyperUnlocked Pad includes a dedicated Xiaomi Themes restoration and integration layer for supported Xiaomi, Redmi and POCO tablet firmware. Its goal is to restore the expected Themes app experience when tablet firmware or regional/system configuration hides, restricts or fails to expose parts of the Themes interface.
+
+Depending on the supported system and Themes app build, the integration is designed to:
+
+- **Restore the Themes app entry point** so the app can appear in the launcher/app list when the firmware configuration supports it.
+- **Restore access to the main Themes interface**, including the home/discovery view and available navigation sections.
+- **Make Themes pages load correctly** instead of remaining blank, missing or inaccessible when the issue is caused by a supported configuration restriction.
+- **Bring back theme browsing** so users can explore available themes and supported catalog content.
+- **Restore theme details pages**, including previews, descriptions and available apply/download actions.
+- **Enable supported downloads and applying themes**, subject to the device region, account, network and Xiaomi server availability.
+- **Expose supported personalization categories**, such as themes, icons, wallpapers, fonts and other components offered by that app build and region.
+- **Improve the visibility of Themes-related options** where the tablet firmware hides or omits the corresponding entry points.
+- **Provide Themes profile/region controls and diagnostic/repair actions** through the module's supported integration.
+- **Avoid unnecessary reinstalling of Themes** during module updates when the installed application does not need to be rebuilt.
+
+The intended result is a restored, usable Themes experience on compatible tablets: the app entry/icon is available, supported pages and catalog sections open, theme information is displayed, and supported personalization actions can be used. Actual catalog availability and individual actions still depend on Xiaomi's online services, account/region, installed Themes version and firmware. The module cannot guarantee server-side content or bypass Xiaomi account and service restrictions.
+
 ## Compatibility
 
 - **Target platform:** Xiaomi / Redmi / POCO tablets running HyperOS 1+ on Android 13+.
@@ -148,6 +167,25 @@ Respect the GPL-3.0 license and notices of the upstream project and all bundled 
 - **«Темы»** — патчи, профили/регионы каталога и диагностика.
 - **Запись экрана** — патч совместимых версий для дополнительных параметров FPS и битрейта.
 - **Диагностика и восстановление** — отчёт и резервное восстановление управляемых настроек.
+
+### Восстановление и интеграция приложения «Темы» Xiaomi
+
+В HyperUnlocked Pad предусмотрен отдельный механизм восстановления и интеграции Xiaomi Themes для совместимых прошивок планшетов Xiaomi, Redmi и POCO. Его задача — вернуть привычную работу приложения «Темы», если прошивка планшета или системные/региональные настройки скрывают отдельные элементы интерфейса либо ограничивают доступ к ним.
+
+В зависимости от совместимости прошивки и версии приложения механизм предназначен для следующего:
+
+- **Возвращение приложения «Темы» в систему** — восстановление точки входа и отображения иконки в списке приложений/лаунчере, если это поддерживается конкретной сборкой.
+- **Восстановление главной страницы** приложения и доступных разделов навигации.
+- **Исправление загрузки страниц** — чтобы поддерживаемые разделы не оставались пустыми, скрытыми или недоступными из-за системных ограничений.
+- **Возвращение каталога тем** и возможности просматривать доступное оформление.
+- **Восстановление страниц отдельных тем** с их описаниями, предварительным просмотром и доступными действиями.
+- **Поддержка скачивания и применения тем**, если эти функции доступны для устройства, региона и учётной записи.
+- **Доступ к компонентам персонализации** — иконкам, обоям, шрифтам и другим элементам, которые предоставляет установленная версия Themes.
+- **Восстановление видимости разделов и настроек Themes**, скрытых или не включённых в планшетной конфигурации.
+- **Управление профилями/регионами и диагностика/восстановление** через предусмотренные модулем инструменты.
+- **Более аккуратное обновление** — приложение «Темы» не переустанавливается без необходимости, если его не требуется пересобирать или патчить.
+
+Цель — вернуть полноценный и удобный интерфейс Xiaomi Themes на совместимых планшетах: доступную иконку приложения, загрузку поддерживаемых страниц и разделов каталога, просмотр информации о темах и работу доступных функций персонализации. При этом содержимое онлайн-каталога и отдельные действия зависят от серверов Xiaomi, региона, аккаунта, версии Themes и прошивки. Модуль не может гарантировать доступность серверного контента или отменить ограничения учётной записи и сервисов Xiaomi.
 
 ### Совместимость и важные ограничения
 
